@@ -1,0 +1,34 @@
+# VSCode
+.vscode/
+
+# Jobs and runtime artifacts
+jobs/
+output.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Logs
+*.log
+
+# ZIP files
+*.zip
