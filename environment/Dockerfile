@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
@@ -9,8 +9,11 @@ WORKDIR /app
 COPY app/ /app/
 COPY data/ /app/
 
-# Set executable permissions for scripts
+# Create directory for Harbor verifier logs
+RUN mkdir -p /logs/verifier
+
+# Set executable permissions for scripts and install dependencies using Tsinghua mirror
 RUN chmod +x /app/analyze.py && \
-    pip install --no-cache-dir pytest
+    pip install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple pytest
 
 CMD ["/bin/bash"]
